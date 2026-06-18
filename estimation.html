@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estimation gratuite — Thomas Willis Immobilier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .page-hero { padding: 64px 0 40px; border-bottom: 1px solid var(--gris-ligne); }
+  .page-hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 600; max-width: 640px; }
+  .page-hero p { color: var(--gris-texte); max-width: 540px; margin-top: 16px; font-size: 1.05rem; }
+  .form-section { padding: 56px 0 100px; }
+  .estim-form { max-width: 640px; background: var(--blanc); border: 1px solid var(--gris-ligne); border-radius: var(--radius); padding: 40px; display: flex; flex-direction: column; gap: 22px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-field { display: flex; flex-direction: column; gap: 8px; }
+  .form-field label { font-size: 0.85rem; font-weight: 600; }
+  .form-field input, .form-field select, .form-field textarea {
+    border: 1.5px solid var(--gris-ligne); border-radius: 10px; padding: 13px 16px;
+    font-family: inherit; font-size: 0.95rem; background: var(--creme);
+  }
+  .form-field textarea { resize: vertical; min-height: 90px; }
+  .submit-btn { background: var(--corail); color: var(--blanc); padding: 16px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; margin-top: 8px; }
+  .submit-btn:hover { background: var(--corail-dark); }
+  @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } .estim-form { padding: 26px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">Thomas Willis<span class="dot">.</span></a>
+    <nav class="main-nav">
+      <a href="index.html#annonces">Annonces</a>
+      <a href="index.html#pourquoi">Pourquoi nous</a>
+      <a href="index.html#equipe">L'équipe</a>
+      <a href="estimation.html">Estimation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="estimation.html" class="header-cta">Estimer mon bien</a>
+    <button class="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Une estimation précise, sous 48h.</h1>
+    <p>Remplissez le formulaire ci-dessous. Un agent qui connaît votre quartier vous recontacte avec une fourchette de prix argumentée — sans engagement de votre part.</p>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="wrap">
+    <form class="estim-form" onsubmit="event.preventDefault(); alert('Merci, votre demande a bien été enregistrée. Un agent vous recontacte sous 48h.');">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" required>
+        </div>
+        <div class="form-field">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-field">
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="type-bien">Type de bien</label>
+          <select id="type-bien">
+            <option>Appartement</option>
+            <option>Maison</option>
+            <option>Local commercial</option>
+            <option>Terrain</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="surface">Surface (m²)</label>
+          <input type="number" id="surface">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="adresse">Adresse du bien</label>
+        <input type="text" id="adresse" placeholder="Adresse, quartier, ville">
+      </div>
+      <div class="form-field">
+        <label for="message">Informations complémentaires</label>
+        <textarea id="message" placeholder="Nombre de pièces, état général, projet de vente ou location..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Envoyer ma demande d'estimation</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Thomas Willis Immobilier</span>
+      <span>Mentions légales · Carte professionnelle T n° XXXXX</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

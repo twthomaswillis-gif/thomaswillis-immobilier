@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Thomas Willis Immobilier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .page-hero { padding: 64px 0 40px; border-bottom: 1px solid var(--gris-ligne); }
+  .page-hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 600; max-width: 640px; }
+  .page-hero p { color: var(--gris-texte); max-width: 540px; margin-top: 16px; font-size: 1.05rem; }
+  .contact-layout { padding: 56px 0 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .contact-form { background: var(--blanc); border: 1px solid var(--gris-ligne); border-radius: var(--radius); padding: 40px; display: flex; flex-direction: column; gap: 22px; }
+  .form-field { display: flex; flex-direction: column; gap: 8px; }
+  .form-field label { font-size: 0.85rem; font-weight: 600; }
+  .form-field input, .form-field textarea {
+    border: 1.5px solid var(--gris-ligne); border-radius: 10px; padding: 13px 16px;
+    font-family: inherit; font-size: 0.95rem; background: var(--creme);
+  }
+  .form-field textarea { resize: vertical; min-height: 130px; }
+  .submit-btn { background: var(--corail); color: var(--blanc); padding: 16px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; }
+  .submit-btn:hover { background: var(--corail-dark); }
+  .contact-info { display: flex; flex-direction: column; gap: 28px; }
+  .info-block h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 8px; }
+  .info-block p, .info-block a { color: var(--gris-texte); font-size: 0.95rem; line-height: 1.6; display: block; }
+  .info-block a:hover { color: var(--corail); }
+  .map-placeholder { aspect-ratio: 16/9; background: var(--nuit); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: #9A9CA8; font-family: var(--font-mono); font-size: 0.85rem; }
+  @media (max-width: 880px) { .contact-layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">Thomas Willis<span class="dot">.</span></a>
+    <nav class="main-nav">
+      <a href="index.html#annonces">Annonces</a>
+      <a href="index.html#pourquoi">Pourquoi nous</a>
+      <a href="index.html#equipe">L'équipe</a>
+      <a href="estimation.html">Estimation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="estimation.html" class="header-cta">Estimer mon bien</a>
+    <button class="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Parlons de votre projet.</h1>
+    <p>Une question sur une annonce, un projet d'achat, de vente ou de location : notre équipe vous répond rapidement.</p>
+  </div>
+</section>
+
+<section class="contact-layout wrap">
+  <form class="contact-form" onsubmit="event.preventDefault(); alert('Merci, votre message a bien été envoyé.');">
+    <div class="form-field">
+      <label for="c-nom">Nom complet</label>
+      <input type="text" id="c-nom" required>
+    </div>
+    <div class="form-field">
+      <label for="c-email">E-mail</label>
+      <input type="email" id="c-email" required>
+    </div>
+    <div class="form-field">
+      <label for="c-tel">Téléphone</label>
+      <input type="tel" id="c-tel">
+    </div>
+    <div class="form-field">
+      <label for="c-msg">Message</label>
+      <textarea id="c-msg" required placeholder="Décrivez votre projet..."></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Envoyer le message</button>
+  </form>
+
+  <div class="contact-info">
+    <div class="info-block">
+      <h3>Agence</h3>
+      <p>44 rue Malesherbes<br>69006 Lyon</p>
+    </div>
+    <div class="info-block">
+      <h3>Téléphone</h3>
+      <a href="tel:+33400000000">04 00 00 00 00</a>
+    </div>
+    <div class="info-block">
+      <h3>E-mail</h3>
+      <a href="mailto:contact@thomaswillisimmobilier.com">contact@thomaswillisimmobilier.com</a>
+    </div>
+    <div class="info-block">
+      <h3>Horaires</h3>
+      <p>Lundi – Vendredi : 9h – 19h<br>Samedi : 10h – 17h</p>
+    </div>
+    <div class="map-placeholder">Carte — 44 rue Malesherbes, 69006 Lyon</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Thomas Willis Immobilier</span>
+      <span>Mentions légales · Carte professionnelle T n° XXXXX</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

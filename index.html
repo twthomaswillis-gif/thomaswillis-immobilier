@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thomas Willis Immobilier — Agence immobilière à Lyon</title>
+<meta name="description" content="Agence immobilière à Lyon : achat, vente, location. Appartements, maisons et locaux commerciaux sélectionnés par nos agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   THOMAS WILLIS IMMOBILIER — Design system
+   ============================================ */
+
+:root {
+  /* Palette */
+  --corail: #FF4D3D;
+  --corail-dark: #E0392A;
+  --encre: #0B0F19;
+  --nuit: #1A1F2E;
+  --creme: #F7F5F1;
+  --blanc: #FFFFFF;
+  --gris-ligne: #E7E3DC;
+  --gris-texte: #5B5A56;
+  --vert-dispo: #1E7F4F;
+  --or-offre: #C8902D;
+
+  /* Typo */
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --max-w: 1320px;
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--creme);
+  color: var(--encre);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Focus visibility */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--corail);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ============ HEADER ============ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 245, 241, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gris-ligne);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.logo .dot { color: var(--corail); }
+
+nav.main-nav {
+  display: flex;
+  gap: 36px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+nav.main-nav a {
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+
+nav.main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--corail);
+  transition: width 0.25s ease;
+}
+
+nav.main-nav a:hover::after { width: 100%; }
+
+.header-cta {
+  background: var(--encre);
+  color: var(--creme);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s, background 0.2s;
+  display: inline-block;
+}
+
+.header-cta:hover { background: var(--corail); transform: translateY(-2px); }
+
+.burger { display: none; font-size: 1.6rem; background: none; }
+
+/* ============ TICKER (signature element) ============ */
+.ticker-bar {
+  background: var(--encre);
+  color: var(--creme);
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid #2A3142;
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  animation: ticker-scroll 38s linear infinite;
+  padding: 10px 0;
+}
+
+.ticker-bar:hover .ticker-track { animation-play-state: paused; }
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0 28px;
+  border-right: 1px solid #2A3142;
+}
+
+.ticker-item .tk-status {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--vert-dispo);
+  flex-shrink: 0;
+}
+
+.ticker-item.s-sous_offre .tk-status { background: var(--or-offre); }
+.ticker-item.s-vendu .tk-status,
+.ticker-item.s-loue .tk-status { background: #7A7873; }
+
+.ticker-item .tk-prix { color: var(--corail); font-weight: 600; }
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--gris-ligne);
+}
+
+.hero-copy {
+  width: 42%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 56px;
+  gap: 28px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--corail-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--corail-dark);
+}
+
+.hero-copy h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.hero-copy h1 em {
+  font-style: italic;
+  color: var(--corail);
+}
+
+.hero-sub {
+  font-size: 1.08rem;
+  color: var(--gris-texte);
+  max-width: 440px;
+  line-height: 1.55;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--corail);
+  color: var(--blanc);
+  padding: 16px 30px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255,77,61,0.35); }
+
+.btn-ghost {
+  border: 1.5px solid var(--encre);
+  padding: 16px 30px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-ghost:hover { background: var(--encre); color: var(--creme); }
+
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gris-ligne);
+  margin-top: 8px;
+}
+
+.hero-stats .stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.hero-stats .stat-label {
+  font-size: 0.78rem;
+  color: var(--gris-texte);
+  margin-top: 2px;
+}
+
+/* Featured listing visual */
+.hero-feature {
+  width: 58%;
+  position: relative;
+  overflow: hidden;
+  background: var(--nuit);
+}
+
+.hero-feature img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  position: absolute; inset: 0;
+  transition: transform 8s ease;
+}
+
+.hero-feature:hover img { transform: scale(1.06); }
+
+.hero-feature::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11,15,25,0) 35%, rgba(11,15,25,0.85) 100%);
+  z-index: 1;
+}
+
+.feature-card {
+  position: absolute;
+  bottom: 28px; left: 28px; right: 28px;
+  z-index: 2;
+  background: rgba(247,245,241,0.96);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.feature-card .fc-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--corail-dark);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.feature-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.feature-card .fc-loc {
+  font-size: 0.85rem;
+  color: var(--gris-texte);
+  margin-top: 2px;
+}
+
+.feature-card .fc-price {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--corail);
+  white-space: nowrap;
+}
+
+/* ============ FILTER BAR ============ */
+.filter-bar {
+  position: sticky;
+  top: 84px;
+  z-index: 90;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--gris-ligne);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.02);
+}
+
+.filter-bar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  border: 1.5px solid var(--gris-ligne);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gris-texte);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.filter-chip:hover { border-color: var(--encre); color: var(--encre); }
+
+.filter-chip.active {
+  background: var(--encre);
+  border-color: var(--encre);
+  color: var(--creme);
+}
+
+.filter-select {
+  margin-left: auto;
+  border: 1.5px solid var(--gris-ligne);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--encre);
+  background: var(--blanc);
+}
+
+.results-count {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gris-texte);
+}
+
+/* ============ LISTINGS GRID ============ */
+.listings-section { padding: 56px 0 100px; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 36px;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.listing-card {
+  background: var(--blanc);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--gris-ligne);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.listing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(11,15,25,0.12);
+}
+
+.lc-media { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--gris-ligne); }
+
+.lc-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.listing-card:hover .lc-media img { transform: scale(1.08); }
+
+.lc-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--encre);
+  color: var(--creme);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.lc-badge.b-location { background: var(--nuit); }
+.lc-badge.b-sous_offre { background: var(--or-offre); }
+.lc-badge.b-vendu, .lc-badge.b-loue { background: #7A7873; }
+
+.lc-price-tag {
+  position: absolute; top: 14px; right: 14px;
+  background: var(--corail);
+  color: var(--blanc);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 7px 13px;
+  border-radius: 999px;
+}
+
+.lc-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+.lc-loc {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--corail-dark);
+}
+
+.lc-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lc-specs {
+  display: flex;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--gris-texte);
+  padding-top: 6px;
+  border-top: 1px solid var(--gris-ligne);
+  margin-top: 4px;
+}
+
+.lc-specs span { display: flex; align-items: center; gap: 5px; }
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--gris-texte);
+}
+
+.empty-state .es-icon { font-size: 2.4rem; margin-bottom: 16px; }
+.empty-state h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--encre); margin-bottom: 8px; }
+
+/* ============ WHY US ============ */
+.why-section {
+  background: var(--nuit);
+  color: var(--creme);
+  padding: 100px 0;
+}
+
+.why-section .section-head h2 { color: var(--creme); }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.why-item .wi-num {
+  font-family: var(--font-mono);
+  color: var(--corail);
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.why-item h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.why-item p { color: #B8BAC4; line-height: 1.6; font-size: 0.95rem; }
+
+/* ============ AGENTS ============ */
+.agents-section { padding: 100px 0; }
+
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 48px;
+}
+
+.agent-card {
+  display: flex;
+  gap: 22px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-ligne);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+
+.agent-photo {
+  width: 92px; height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--gris-ligne);
+}
+
+.agent-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.agent-role {
+  font-size: 0.78rem;
+  color: var(--corail-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 4px 0 10px;
+}
+
+.agent-card p { font-size: 0.88rem; color: var(--gris-texte); line-height: 1.5; }
+
+/* ============ ESTIMATION CTA ============ */
+.estim-section {
+  background: var(--corail);
+  color: var(--blanc);
+  padding: 90px 0;
+  text-align: center;
+}
+
+.estim-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 600;
+  max-width: 700px;
+  margin: 0 auto 18px;
+}
+
+.estim-section p { opacity: 0.92; max-width: 520px; margin: 0 auto 32px; font-size: 1.05rem; }
+
+.estim-section .btn-primary { background: var(--encre); }
+.estim-section .btn-primary:hover { background: var(--blanc); color: var(--encre); box-shadow: none; }
+
+/* ============ FOOTER ============ */
+footer { background: var(--encre); color: var(--creme); padding: 64px 0 32px; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #2A3142;
+}
+
+.footer-grid .logo { color: var(--creme); margin-bottom: 14px; }
+.footer-grid p { color: #9A9CA8; font-size: 0.88rem; line-height: 1.6; max-width: 280px; }
+
+.footer-col h5 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9A9CA8;
+  margin-bottom: 16px;
+}
+
+.footer-col a, .footer-col p {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--creme);
+  margin-bottom: 10px;
+}
+
+.footer-col a:hover { color: var(--corail); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 24px;
+  font-size: 0.8rem;
+  color: #6E707C;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ============ MODAL ============ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(11,15,25,0.7);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+  background: var(--creme);
+  border-radius: 20px;
+  max-width: 880px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute; top: 18px; right: 18px;
+  background: var(--blanc);
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.modal-media { aspect-ratio: 16/9; overflow: hidden; border-radius: 20px 20px 0 0; background: var(--gris-ligne); }
+.modal-media img { width: 100%; height: 100%; object-fit: cover; }
+
+.modal-body { padding: 32px 36px 40px; }
+
+.modal-body .lc-loc { margin-bottom: 8px; }
+
+.modal-body h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.modal-price {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--corail);
+  margin: 16px 0;
+}
+
+.modal-specs {
+  display: flex;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--gris-ligne);
+  border-bottom: 1px solid var(--gris-ligne);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.modal-specs div { font-size: 0.85rem; color: var(--gris-texte); }
+.modal-specs strong { display: block; font-size: 1.1rem; color: var(--encre); font-family: var(--font-mono); }
+
+.modal-body .desc { line-height: 1.65; color: var(--gris-texte); margin-bottom: 22px; }
+
+.atouts-list { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+
+.atout-pill {
+  background: var(--blanc);
+  border: 1px solid var(--gris-ligne);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 980px) {
+  nav.main-nav { display: none; }
+  .burger { display: block; }
+  .hero { flex-direction: column; min-height: auto; }
+  .hero-copy, .hero-feature { width: 100%; }
+  .hero-feature { aspect-ratio: 4/3; }
+  .hero-copy { padding: 44px 24px; }
+  .listings-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; gap: 32px; }
+  .agents-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .listings-grid { grid-template-columns: 1fr; }
+  .filter-bar .wrap { gap: 10px; }
+  .filter-select { margin-left: 0; width: 100%; }
+  .hero-stats { gap: 22px; flex-wrap: wrap; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .modal-specs { gap: 16px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">Thomas Willis<span class="dot">.</span></a>
+    <nav class="main-nav">
+      <a href="index.html#annonces">Annonces</a>
+      <a href="index.html#pourquoi">Pourquoi nous</a>
+      <a href="index.html#equipe">L'équipe</a>
+      <a href="estimation.html">Estimation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="estimation.html" class="header-cta">Estimer mon bien</a>
+    <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="ticker-bar">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="hero-eyebrow">Agence immobilière · Lyon</span>
+    <h1>Trouvez le bien qui <em>vous</em> ressemble.</h1>
+    <p class="hero-sub">Une sélection de biens à Lyon, choisis et accompagnés par des agents qui connaissent chaque quartier, rue par rue.</p>
+    <div class="hero-actions">
+      <a href="#annonces" class="btn-primary">Voir les annonces ↓</a>
+      <a href="estimation.html" class="btn-ghost">Estimer mon bien</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Biens vendus à Lyon</div>
+      </div>
+      <div>
+        <div class="stat-num">18j</div>
+        <div class="stat-label">Délai moyen de vente</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9/5</div>
+        <div class="stat-label">Satisfaction client</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-feature" id="heroFeature"></div>
+</section>
+
+<div class="filter-bar" id="annonces">
+  <div class="wrap">
+    <div class="filter-group">
+      <button class="filter-chip transaction-chip active" data-transaction="tous">Tous</button>
+      <button class="filter-chip transaction-chip" data-transaction="vente">Vente</button>
+      <button class="filter-chip transaction-chip" data-transaction="location">Location</button>
+    </div>
+    <div class="filter-group" id="typeFilterGroup"></div>
+    <select class="filter-select" id="sortSelect">
+      <option value="recent">Plus récents</option>
+      <option value="prix_asc">Prix croissant</option>
+      <option value="prix_desc">Prix décroissant</option>
+      <option value="surface">Plus grande surface</option>
+    </select>
+  </div>
+</div>
+
+<section class="listings-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Nos biens en ce moment</h2>
+      <span class="results-count" id="resultsCount"></span>
+    </div>
+    <div class="listings-grid" id="listingsGrid"></div>
+  </div>
+</section>
+
+<section class="why-section" id="pourquoi">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pourquoi Thomas Willis</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="wi-num">Quartier par quartier</span>
+        <h3>Une connaissance fine de Lyon</h3>
+        <p>Nos agents vivent et travaillent dans les quartiers qu'ils couvrent. Ils connaissent les copropriétés, les écoles, les futurs projets urbains.</p>
+      </div>
+      <div class="why-item">
+        <span class="wi-num">De l'estimation à la signature</span>
+        <h3>Un accompagnement de bout en bout</h3>
+        <p>Estimation, mise en valeur du bien, visites qualifiées, négociation, suivi jusqu'à la réitération chez le notaire : nous gérons chaque étape.</p>
+      </div>
+      <div class="why-item">
+        <span class="wi-num">Un réseau qui dépasse l'annonce</span>
+        <h3>Des acquéreurs avant même la publication</h3>
+        <p>Une partie de nos ventes se fait avant la mise en ligne publique, grâce à notre fichier d'acquéreurs qualifiés déjà en recherche active.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="agents-section" id="equipe">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>L'équipe</h2>
+    </div>
+    <div class="agents-grid">
+      <div class="agent-card">
+        <img class="agent-photo" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=300" alt="Agent">
+        <div>
+          <h4>Frédéric Bonnan</h4>
+          <div class="agent-role">Fondateur · Transactions patrimoniales</div>
+          <p>Spécialisé dans l'investissement et la recherche de solutions patrimoniales, accompagnement personnalisé sur les dossiers à forte valeur.</p>
+        </div>
+      </div>
+      <div class="agent-card">
+        <img class="agent-photo" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300" alt="Agent">
+        <div>
+          <h4>Alexandra Bonnan</h4>
+          <div class="agent-role">Transactions & clientèle internationale</div>
+          <p>Une expérience forgée à travers l'assurance de biens et de personnes, dédiée à l'accompagnement complet de la commercialisation à la réitération.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="estim-section">
+  <div class="wrap">
+    <h2>Vous voulez vendre ou louer votre bien ?</h2>
+    <p>Recevez une estimation précise sous 48h, sans engagement, par un agent qui connaît votre quartier.</p>
+    <a href="estimation.html" class="btn-primary">Demander mon estimation</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo">Thomas Willis<span class="dot">.</span></a>
+        <p>Agence immobilière à Lyon. Achat, vente, location d'appartements, maisons et locaux commerciaux.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Agence</h5>
+        <a href="index.html#annonces">Annonces</a>
+        <a href="index.html#pourquoi">Pourquoi nous</a>
+        <a href="index.html#equipe">L'équipe</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="estimation.html">Estimation gratuite</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <p>44 rue Malesherbes<br>69006 Lyon</p>
+        <a href="tel:+33400000000">04 00 00 00 00</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Thomas Willis Immobilier</span>
+      <span>Mentions légales · Carte professionnelle T n° XXXXX</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+
+<script>
+const ANNONCES_DATA = {
+  "annonces": [
+    {
+      "id": "twi-001",
+      "vedette": true,
+      "statut": "disponible",
+      "transaction": "vente",
+      "type": "Appartement",
+      "titre": "Loft d'exception en attique",
+      "quartier": "Presqu'île",
+      "ville": "Lyon 2e",
+      "prix": 695000,
+      "surface": 112,
+      "pieces": 4,
+      "chambres": 2,
+      "description": "Dernier étage avec terrasse panoramique sur les toits de la Presqu'île. Volumes traversants, hauteur sous plafond 3,40 m, verrière d'atelier.",
+      "atouts": [
+        "Terrasse 28 m²",
+        "Vue dégagée",
+        "Parking inclus"
+      ],
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600",
+      "images": [
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600",
+        "https://images.unsplash.com/photo-1600210492493-0946911123ea?q=80&w=1600"
+      ]
+    },
+    {
+      "id": "twi-002",
+      "vedette": false,
+      "statut": "disponible",
+      "transaction": "vente",
+      "type": "Maison",
+      "titre": "Maison de ville rénovée",
+      "quartier": "Croix-Rousse",
+      "ville": "Lyon 4e",
+      "prix": 540000,
+      "surface": 98,
+      "pieces": 5,
+      "chambres": 3,
+      "description": "Maison de caractère entièrement rénovée, jardin clos, cave voûtée conservée. Quartier des Pentes, à deux pas du gros caillou.",
+      "atouts": [
+        "Jardin clos",
+        "Cave voûtée",
+        "Rénovation 2024"
+      ],
+      "image": "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?q=80&w=1600",
+      "images": [
+        "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?q=80&w=1600"
+      ]
+    },
+    {
+      "id": "twi-003",
+      "vedette": false,
+      "statut": "sous_offre",
+      "transaction": "vente",
+      "type": "Appartement",
+      "titre": "3 pièces lumineux, vue parc",
+      "quartier": "Tête d'Or",
+      "ville": "Lyon 6e",
+      "prix": 415000,
+      "surface": 72,
+      "pieces": 3,
+      "chambres": 2,
+      "description": "Vue directe sur le Parc de la Tête d'Or, immeuble bourgeois avec ascenseur, double exposition est-ouest.",
+      "atouts": [
+        "Vue parc",
+        "Ascenseur",
+        "Cave"
+      ],
+      "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1600",
+      "images": [
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1600"
+      ]
+    },
+    {
+      "id": "twi-004",
+      "vedette": false,
+      "statut": "disponible",
+      "transaction": "location",
+      "type": "Appartement",
+      "titre": "2 pièces meublé, cœur Confluence",
+      "quartier": "Confluence",
+      "ville": "Lyon 2e",
+      "prix": 1180,
+      "surface": 48,
+      "pieces": 2,
+      "chambres": 1,
+      "description": "Résidence récente, prestations haut de gamme, à deux pas du musée des Confluences et des commerces.",
+      "atouts": [
+        "Meublé",
+        "Parking",
+        "Résidence 2021"
+      ],
+      "image": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1600",
+      "images": [
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1600"
+      ]
+    },
+    {
+      "id": "twi-005",
+      "vedette": false,
+      "statut": "disponible",
+      "transaction": "vente",
+      "type": "Local commercial",
+      "titre": "Local commercial angle de rue",
+      "quartier": "Brotteaux",
+      "ville": "Lyon 6e",
+      "prix": 320000,
+      "surface": 65,
+      "pieces": 2,
+      "chambres": 0,
+      "description": "Emplacement n°1, double vitrine, fort passage piéton, idéal commerce de bouche ou profession libérale.",
+      "atouts": [
+        "Double vitrine",
+        "Fort passage",
+        "Aux normes"
+      ],
+      "image": "https://images.unsplash.com/photo-1582037928769-181cf1ea3bd3?q=80&w=1600",
+      "images": [
+        "https://images.unsplash.com/photo-1582037928769-181cf1ea3bd3?q=80&w=1600"
+      ]
+    },
+    {
+      "id": "twi-006",
+      "vedette": false,
+      "statut": "vendu",
+      "transaction": "vente",
+      "type": "Appartement",
+      "titre": "Duplex avec rooftop privatif",
+      "quartier": "Gerland",
+      "ville": "Lyon 7e",
+      "prix": 480000,
+      "surface": 85,
+      "pieces": 4,
+      "chambres": 2,
+      "description": "Duplex récent avec rooftop privatif de 40 m², vue sur les quais de Saône, prestations contemporaines.",
+      "atouts": [
+        "Rooftop 40 m²",
+        "Vue Saône",
+        "Garage"
+      ],
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600",
+      "images": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600"
+      ]
+    }
+  ]
+};
+</script>
+<script>
+// ===========================================
+// THOMAS WILLIS IMMOBILIER — app.js
+// Charge data/annonces.json et construit le site.
+// Pour gérer les annonces : éditez data/annonces.json
+// (ou branchez ici un fetch vers un flux de logiciel immobilier).
+// ===========================================
+
+const state = {
+  annonces: [],
+  filtreTransaction: 'tous',
+  filtreType: 'tous',
+  tri: 'recent'
+};
+
+const fmtPrix = (n, transaction) => {
+  const val = new Intl.NumberFormat('fr-FR').format(n);
+  return transaction === 'location' ? `${val} €/mois` : `${val} €`;
+};
+
+const statutLabel = {
+  disponible: 'Disponible',
+  sous_offre: 'Sous offre',
+  vendu: 'Vendu',
+  loue: 'Loué'
+};
+
+function loadAnnonces() {
+  state.annonces = ANNONCES_DATA.annonces || [];
+  renderTicker();
+  renderHeroFeature();
+  renderTypeFilters();
+  renderListings();
+}
+
+// ---------- TICKER ----------
+function renderTicker() {
+  const track = document.getElementById('tickerTrack');
+  const actives = state.annonces.filter(a => a.statut !== 'vendu' && a.statut !== 'loue');
+  if (actives.length === 0) { track.parentElement.style.display = 'none'; return; }
+
+  const itemHTML = (a) => `
+    <span class="ticker-item s-${a.statut}">
+      <span class="tk-status"></span>
+      ${a.quartier}, ${a.ville} — ${a.type}
+      <span class="tk-prix">${fmtPrix(a.prix, a.transaction)}</span>
+      <span>· ${statutLabel[a.statut]}</span>
+    </span>`;
+
+  // Dupliqué pour boucle infinie fluide
+  const html = actives.map(itemHTML).join('') + actives.map(itemHTML).join('');
+  track.innerHTML = html;
+}
+
+// ---------- HERO FEATURE ----------
+function renderHeroFeature() {
+  const el = document.getElementById('heroFeature');
+  const vedette = state.annonces.find(a => a.vedette) || state.annonces[0];
+  if (!vedette) return;
+  el.innerHTML = `
+    <img src="${vedette.image}" alt="${vedette.titre}">
+    <div class="feature-card">
+      <div>
+        <span class="fc-tag">${vedette.type} · ${vedette.transaction === 'location' ? 'Location' : 'Vente'}</span>
+        <h3>${vedette.titre}</h3>
+        <div class="fc-loc">${vedette.quartier}, ${vedette.ville}</div>
+      </div>
+      <div class="fc-price">${fmtPrix(vedette.prix, vedette.transaction)}</div>
+    </div>
+  `;
+  el.style.cursor = 'pointer';
+  el.onclick = () => openModal(vedette.id);
+}
+
+// ---------- FILTRES TYPE (dynamiques selon les données) ----------
+function renderTypeFilters() {
+  const group = document.getElementById('typeFilterGroup');
+  const types = ['tous', ...new Set(state.annonces.map(a => a.type))];
+  group.innerHTML = types.map(t => `
+    <button class="filter-chip ${state.filtreType === t ? 'active' : ''}" data-type="${t}">
+      ${t === 'tous' ? 'Tous les biens' : t}
+    </button>
+  `).join('');
+
+  group.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.filtreType = btn.dataset.type;
+      renderTypeFilters();
+      renderListings();
+    });
+  });
+}
+
+// ---------- LISTINGS ----------
+function getFiltered() {
+  let list = [...state.annonces];
+
+  if (state.filtreTransaction !== 'tous') {
+    list = list.filter(a => a.transaction === state.filtreTransaction);
+  }
+  if (state.filtreType !== 'tous') {
+    list = list.filter(a => a.type === state.filtreType);
+  }
+  if (state.tri === 'prix_asc') list.sort((a, b) => a.prix - b.prix);
+  if (state.tri === 'prix_desc') list.sort((a, b) => b.prix - a.prix);
+  if (state.tri === 'surface') list.sort((a, b) => b.surface - a.surface);
+
+  return list;
+}
+
+function cardHTML(a) {
+  const badgeClass = a.statut !== 'disponible' ? `b-${a.statut}` : (a.transaction === 'location' ? 'b-location' : '');
+  const badgeText = a.statut !== 'disponible' ? statutLabel[a.statut] : (a.transaction === 'location' ? 'Location' : 'Vente');
+  return `
+    <article class="listing-card" data-id="${a.id}">
+      <div class="lc-media">
+        <span class="lc-badge ${badgeClass}">${badgeText}</span>
+        <span class="lc-price-tag">${fmtPrix(a.prix, a.transaction)}</span>
+        <img src="${a.image}" alt="${a.titre}" loading="lazy">
+      </div>
+      <div class="lc-body">
+        <span class="lc-loc">${a.quartier}, ${a.ville}</span>
+        <h3>${a.titre}</h3>
+        <div class="lc-specs">
+          <span>${a.surface} m²</span>
+          <span>${a.pieces} pièces</span>
+          ${a.chambres ? `<span>${a.chambres} ch.</span>` : ''}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderListings() {
+  const grid = document.getElementById('listingsGrid');
+  const count = document.getElementById('resultsCount');
+  const list = getFiltered();
+
+  count.textContent = `${list.length} bien${list.length > 1 ? 's' : ''}`;
+
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="es-icon">🔍</div>
+        <h3>Aucun bien ne correspond à ces critères</h3>
+        <p>Essayez d'élargir votre recherche ou contactez-nous, de nouveaux biens arrivent chaque semaine.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(cardHTML).join('');
+  grid.querySelectorAll('.listing-card').forEach(card => {
+    card.addEventListener('click', () => openModal(card.dataset.id));
+  });
+}
+
+// ---------- MODAL ----------
+function openModal(id) {
+  const a = state.annonces.find(x => x.id === id);
+  if (!a) return;
+  const overlay = document.getElementById('modalOverlay');
+  const body = document.getElementById('modalBody');
+
+  body.innerHTML = `
+    <div class="modal-media"><img src="${a.images?.[0] || a.image}" alt="${a.titre}"></div>
+    <div class="modal-body">
+      <span class="lc-loc">${a.quartier}, ${a.ville}</span>
+      <h2>${a.titre}</h2>
+      <div class="modal-price">${fmtPrix(a.prix, a.transaction)}</div>
+      <div class="modal-specs">
+        <div><strong>${a.surface} m²</strong>Surface</div>
+        <div><strong>${a.pieces}</strong>Pièces</div>
+        <div><strong>${a.chambres}</strong>Chambres</div>
+        <div><strong>${statutLabel[a.statut]}</strong>Statut</div>
+      </div>
+      <p class="desc">${a.description}</p>
+      <div class="atouts-list">
+        ${(a.atouts || []).map(at => `<span class="atout-pill">${at}</span>`).join('')}
+      </div>
+      <a href="contact.html?bien=${a.id}" class="btn-primary">Demander une visite</a>
+    </div>
+  `;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modalOverlay') closeModal();
+});
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+// ---------- TRANSACTION FILTER ----------
+document.querySelectorAll('.transaction-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.transaction-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.filtreTransaction = btn.dataset.transaction;
+    renderListings();
+  });
+});
+
+document.getElementById('sortSelect').addEventListener('change', (e) => {
+  state.tri = e.target.value;
+  renderListings();
+});
+
+// ---------- MOBILE NAV ----------
+const burger = document.getElementById('burgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+if (burger) {
+  burger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+}
+
+loadAnnonces();
+
+</script>
+</body>
+</html>
